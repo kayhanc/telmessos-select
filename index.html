@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <!-- Path: index.html -->
+    <!-- Dependencies: Tailwind CDN, Google Fonts, styles/main.css, app.js -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Telmessos Select Luxury Resort & Spa - Fethiye'de hayalinizdeki balayı tatili. Ultra-lüks süitler, özel plaj ve dünya standartlarında spa deneyimi.">
+    <meta name="keywords" content="Fethiye otel, balayı tatili, lüks resort, spa, Telmessos Select">
+
+    <title>Telmessos Select | Luxury Resort & Spa - Fethiye</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏛️%3C/text%3E%3C/svg%3E">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sand: '#F5F5DC',
+                        'sand-light': '#FAFAF5',
+                        'sand-dark': '#E8E8D3',
+                        gold: '#D4AF37',
+                        'gold-light': '#E8C966',
+                        'gold-dark': '#B8962F',
+                        midnight: '#002366',
+                        'midnight-light': '#003399',
+                        'midnight-dark': '#001A4D',
+                    },
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 1s ease-out forwards',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'slide-in-left': 'slideInLeft 0.6s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                        'shimmer': 'shimmer 2s infinite',
+                        'pulse-soft': 'pulseSoft 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideInLeft: {
+                            '0%': { opacity: '0', transform: 'translateX(-30px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        },
+                        pulseSoft: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.8' },
+                        },
+                    },
+                    backdropBlur: {
+                        xs: '2px',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="src/styles/main.css">
+</head>
+
+<body class="font-body bg-sand text-midnight antialiased">
+
+    <!-- ========== HEADER - Glassmorphism Navigation ========== -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div
+                    class="w-12 h-12 rounded-full bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center shadow-lg group-hover:shadow-gold/30 transition-shadow duration-300">
+                    <span class="text-white font-display text-xl font-bold">T</span>
+                </div>
+                <div class="hidden sm:block">
+                    <h1
+                        class="font-display text-lg font-semibold tracking-wide text-midnight group-hover:text-gold transition-colors">
+                        Telmessos Select</h1>
+                    <p class="text-xs text-midnight/60 tracking-widest uppercase">Luxury Resort & Spa</p>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <ul class="hidden lg:flex items-center gap-8">
+                <li><a href="#suites" class="nav-link">Süitler</a></li>
+                <li><a href="#experience" class="nav-link">Deneyimler</a></li>
+                <li><a href="#amenities" class="nav-link">Olanaklar</a></li>
+                <li><a href="#dining" class="nav-link">Restoran</a></li>
+                <li><a href="#concierge" class="nav-link">Concierge</a></li>
+            </ul>
+
+            <!-- CTA & Mobile Menu -->
+            <div class="flex items-center gap-4">
+                <a href="#booking" class="hidden sm:flex btn-primary">
+                    Rezervasyon
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn"
+                    class="lg:hidden w-10 h-10 flex items-center justify-center rounded-full hover:bg-midnight/10 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden hidden bg-white/95 backdrop-blur-lg border-t border-sand-dark">
+            <ul class="container mx-auto px-6 py-4 space-y-2">
+                <li><a href="#suites" class="mobile-nav-link">Süitler</a></li>
+                <li><a href="#experience" class="mobile-nav-link">Deneyimler</a></li>
+                <li><a href="#amenities" class="mobile-nav-link">Olanaklar</a></li>
+                <li><a href="#dining" class="mobile-nav-link">Restoran</a></li>
+                <li><a href="#concierge" class="mobile-nav-link">Concierge</a></li>
+                <li class="pt-2"><a href="#booking" class="btn-primary w-full text-center">Rezervasyon</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0">
+            <img src="src/assets/images/hero_resort_view_1769084864888.png" alt="Telmessos Select Resort"
+                class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-midnight/40 via-midnight/20 to-midnight/60"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 container mx-auto px-6 text-center text-white">
+            <span class="inline-block text-gold text-sm tracking-[0.3em] uppercase mb-6 animate-fade-in opacity-0"
+                style="animation-delay: 0.2s">Fethiye, Türkiye</span>
+            <h2 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-tight mb-6 animate-fade-in-up opacity-0"
+                style="animation-delay: 0.4s">
+                Hayalinizdeki<br>
+                <span class="italic text-gold">Balayı Tatili</span>
+            </h2>
+            <p class="max-w-xl mx-auto text-lg sm:text-xl text-white/80 mb-10 font-light animate-fade-in-up opacity-0"
+                style="animation-delay: 0.6s">
+                Akdeniz'in eşsiz güzelliğinde, sadece size özel tasarlanmış benzersiz bir lüks deneyimi keşfedin.
+            </p>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-float">
+                <div class="w-8 h-12 rounded-full border-2 border-white/40 flex items-start justify-center p-2">
+                    <div class="w-1 h-3 bg-white/60 rounded-full animate-pulse-soft"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Booking Bar -->
+        <div id="booking" class="absolute bottom-0 left-0 right-0 translate-y-1/2 z-20 px-4">
+            <div class="booking-bar container mx-auto max-w-5xl">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 items-end">
+                    <!-- Check-in -->
+                    <div class="booking-field">
+                        <label class="booking-label">Giriş Tarihi</label>
+                        <input type="date" id="checkin" class="booking-input">
+                    </div>
+
+                    <!-- Check-out -->
+                    <div class="booking-field">
+                        <label class="booking-label">Çıkış Tarihi</label>
+                        <input type="date" id="checkout" class="booking-input">
+                    </div>
+
+                    <!-- Guests -->
+                    <div class="booking-field">
+                        <label class="booking-label">Misafirler</label>
+                        <div class="guest-counter">
+                            <button class="guest-btn" data-action="decrease">−</button>
+                            <span id="guest-count" class="guest-display">2 Yetişkin</span>
+                            <button class="guest-btn" data-action="increase">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Submit -->
+                    <button class="btn-gold w-full">
+                        <span>Müsaitliği Kontrol Et</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SUITES SECTION ========== -->
+    <section id="suites" class="py-32 bg-sand-light">
+        <div class="container mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <span class="text-gold text-sm tracking-[0.3em] uppercase">Konaklama</span>
+                <h2 class="font-display text-4xl md:text-5xl font-medium mt-4 mb-6">Özel Süitler</h2>
+                <p class="max-w-2xl mx-auto text-midnight/60">Her biri benzersiz bir şekilde tasarlanmış süitlerimizde,
+                    lüksün yeni tanımını keşfedin.</p>
+            </div>
+
+            <!-- Horizontal Scroll Suite Cards -->
+            <div class="suites-scroll-container">
+                <div class="suites-scroll flex gap-6 pb-8">
+                    <!-- Suite Card 1 -->
+                    <div class="suite-card">
+                        <div class="suite-image-container">
+                            <img src="src/assets/images/honeymoon_suite_user.png" alt="Honeymoon Suite"
+                                class="suite-image">
+                            <div class="suite-overlay">
+                                <span class="suite-tag">En Popüler</span>
+                            </div>
+                        </div>
+                        <div class="suite-content">
+                            <h3 class="font-display text-2xl font-medium mb-2">Honeymoon Suite</h3>
+                            <p class="text-midnight/60 text-sm mb-4">Deniz manzaralı, özel jakuzi ve romantik atmosfer
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gold font-display text-xl">₺45.000<span
+                                        class="text-sm text-midnight/40">/gece</span></span>
+                                <button class="suite-btn">Detaylar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Suite Card 2 -->
+                    <div class="suite-card">
+                        <div class="suite-image-container">
+                            <img src="src/assets/images/suite_pool_villa_1769084898541.png" alt="Pool Villa"
+                                class="suite-image">
+                            <div class="suite-overlay">
+                                <span class="suite-tag">Özel Havuz</span>
+                            </div>
+                        </div>
+                        <div class="suite-content">
+                            <h3 class="font-display text-2xl font-medium mb-2">Pool Villa Suite</h3>
+                            <p class="text-midnight/60 text-sm mb-4">Özel sonsuzluk havuzu, teras ve butler hizmeti</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gold font-display text-xl">₺75.000<span
+                                        class="text-sm text-midnight/40">/gece</span></span>
+                                <button class="suite-btn">Detaylar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Suite Card 3 -->
+                    <div class="suite-card">
+                        <div class="suite-image-container">
+                            <img src="src/assets/images/suite_penthouse_1769084914400.png" alt="Penthouse Suite"
+                                class="suite-image">
+                            <div class="suite-overlay">
+                                <span class="suite-tag">Ultra Lüks</span>
+                            </div>
+                        </div>
+                        <div class="suite-content">
+                            <h3 class="font-display text-2xl font-medium mb-2">Royal Penthouse</h3>
+                            <p class="text-midnight/60 text-sm mb-4">360° panoramik manzara, özel asansör, chef hizmeti
+                            </p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-gold font-display text-xl">₺150.000<span
+                                        class="text-sm text-midnight/40">/gece</span></span>
+                                <button class="suite-btn">Detaylar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicators -->
+            <div class="flex justify-center gap-2 mt-8">
+                <button class="scroll-dot active"></button>
+                <button class="scroll-dot"></button>
+                <button class="scroll-dot"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== EXPERIENCE SECTION ========== -->
+    <section id="experience" class="py-32 bg-midnight text-white relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=\" 60\"
+                height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\"
+                fill-rule=\"evenodd\"%3E%3Cg fill=\"%23ffffff\" fill-opacity=\"1\"%3E%3Cpath d=\"M36
+                34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6
+                4V0H4v4H0v2h4v4h2V6h4V4H6z\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Content -->
+                <div>
+                    <span class="text-gold text-sm tracking-[0.3em] uppercase">Deneyim</span>
+                    <h2 class="font-display text-4xl md:text-5xl font-medium mt-4 mb-8">
+                        Akdeniz'in <span class="italic text-gold">Büyüsü</span>
+                    </h2>
+                    <p class="text-white/70 text-lg leading-relaxed mb-8">
+                        Fethiye'nin turkuaz sularında yüzen özel yatlar, antik Likya harabelerinde gün batımı,
+                        ve dünya mutfağının en seçkin lezzetleri... Telmessos Select'te her an,
+                        unutulmaz bir hatıraya dönüşür.
+                    </p>
+
+                    <ul class="space-y-4 mb-10">
+                        <li class="flex items-center gap-4">
+                            <span
+                                class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-gold">✓</span>
+                            <span>Özel yat turları ve mavi yolculuk</span>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <span
+                                class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-gold">✓</span>
+                            <span>Kişiye özel romantik akşam yemekleri</span>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <span
+                                class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-gold">✓</span>
+                            <span>Çiftler için spa ritüelleri</span>
+                        </li>
+                    </ul>
+
+                    <a href="#concierge" class="btn-outline-gold">Deneyimleri Keşfet</a>
+                </div>
+
+                <!-- Image Grid -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <div class="experience-image-card h-48">
+                            <img src="src/assets/images/amenity_spa_1769084934026.png" alt="Spa"
+                                class="w-full h-full object-cover rounded-2xl">
+                        </div>
+                        <div class="experience-image-card h-64">
+                            <img src="src/assets/images/amenity_dining_1769084954291.png" alt="Dining"
+                                class="w-full h-full object-cover rounded-2xl">
+                        </div>
+                    </div>
+                    <div class="space-y-4 pt-8">
+                        <div class="experience-image-card h-64">
+                            <img src="src/assets/images/suite_pool_villa_1769084898541.png" alt="Pool"
+                                class="w-full h-full object-cover rounded-2xl">
+                        </div>
+                        <div class="experience-image-card h-48">
+                            <img src="src/assets/images/hero_resort_view_1769084864888.png" alt="Resort"
+                                class="w-full h-full object-cover rounded-2xl">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== AMENITIES SECTION ========== -->
+    <section id="amenities" class="py-32 bg-sand">
+        <div class="container mx-auto px-6">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <span class="text-gold text-sm tracking-[0.3em] uppercase">Olanaklar</span>
+                <h2 class="font-display text-4xl md:text-5xl font-medium mt-4 mb-6">Premium Olanaklar</h2>
+                <p class="max-w-2xl mx-auto text-midnight/60">Konforunuz için düşünülmüş her detay, sizin için özenle
+                    tasarlandı.</p>
+            </div>
+
+            <!-- Amenities Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                <div class="amenity-card">
+                    <div class="amenity-icon">🏊</div>
+                    <h3 class="amenity-title">Infinity Pool</h3>
+                    <p class="amenity-desc">Denize sıfır</p>
+                </div>
+
+                <div class="amenity-card">
+                    <div class="amenity-icon">💆</div>
+                    <h3 class="amenity-title">Spa & Wellness</h3>
+                    <p class="amenity-desc">Özel terapiler</p>
+                </div>
+
+                <div class="amenity-card">
+                    <div class="amenity-icon">🍽️</div>
+                    <h3 class="amenity-title">Fine Dining</h3>
+                    <p class="amenity-desc">Michelin şefi</p>
+                </div>
+
+                <div class="amenity-card">
+                    <div class="amenity-icon">🛥️</div>
+                    <h3 class="amenity-title">Yacht Club</h3>
+                    <p class="amenity-desc">Özel yatlar</p>
+                </div>
+
+                <div class="amenity-card">
+                    <div class="amenity-icon">🏋️</div>
+                    <h3 class="amenity-title">Fitness</h3>
+                    <p class="amenity-desc">24 saat açık</p>
+                </div>
+
+                <div class="amenity-card">
+                    <div class="amenity-icon">🎾</div>
+                    <h3 class="amenity-title">Tennis Court</h3>
+                    <p class="amenity-desc">Özel antrenör</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== DINING SECTION ========== -->
+    <section id="dining" class="py-32 bg-white relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Image -->
+                <div class="relative">
+                    <img src="src/assets/images/amenity_dining_1769084954291.png" alt="Fine Dining"
+                        class="w-full h-[500px] object-cover rounded-3xl shadow-2xl">
+                    <div class="absolute -bottom-6 -right-6 w-48 h-48 bg-gold/10 rounded-full -z-10"></div>
+                    <div class="absolute -top-6 -left-6 w-32 h-32 bg-midnight/5 rounded-full -z-10"></div>
+                </div>
+
+                <!-- Content -->
+                <div>
+                    <span class="text-gold text-sm tracking-[0.3em] uppercase">Gastronomi</span>
+                    <h2 class="font-display text-4xl md:text-5xl font-medium mt-4 mb-8">
+                        Damak Zevkinize <span class="italic text-gold">Özel</span>
+                    </h2>
+                    <p class="text-midnight/70 text-lg leading-relaxed mb-8">
+                        Ödüllü şeflerimizin elinden çıkan, yerel ve uluslararası lezzetlerin
+                        mükemmel uyumunu deneyimleyin. Her tabak, sanatsal bir şaheser.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-6 mb-10">
+                        <div class="p-6 bg-sand-light rounded-xl">
+                            <h4 class="font-display text-3xl text-gold mb-1">3</h4>
+                            <p class="text-midnight/60 text-sm">Restoran</p>
+                        </div>
+                        <div class="p-6 bg-sand-light rounded-xl">
+                            <h4 class="font-display text-3xl text-gold mb-1">2</h4>
+                            <p class="text-midnight/60 text-sm">Michelin Yıldızı</p>
+                        </div>
+                    </div>
+
+                    <a href="#" class="btn-primary">Rezervasyon Yap</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONCIERGE SECTION ========== -->
+    <section id="concierge" class="py-32 bg-gradient-to-br from-midnight via-midnight-dark to-midnight text-white">
+        <div class="container mx-auto px-6 text-center">
+            <span class="text-gold text-sm tracking-[0.3em] uppercase">7/24 Hizmetinizde</span>
+            <h2 class="font-display text-4xl md:text-5xl font-medium mt-4 mb-8">
+                Kişisel <span class="italic text-gold">Concierge</span>
+            </h2>
+            <p class="max-w-2xl mx-auto text-white/70 text-lg mb-12">
+                Tatilinizi hayalinizdeki gibi planlamak için özel concierge ekibimiz
+                her an yanınızda. Özel istekleriniz bizim için öncelik.
+            </p>
+
+            <!-- Chat Preview -->
+            <div class="max-w-lg mx-auto bg-white/5 backdrop-blur-lg rounded-3xl p-6 border border-white/10">
+                <div class="flex items-center gap-4 mb-6 pb-4 border-b border-white/10">
+                    <div
+                        class="w-12 h-12 rounded-full bg-gold flex items-center justify-center text-midnight font-bold">
+                        T</div>
+                    <div class="text-left">
+                        <h4 class="font-medium">Telmessos Concierge</h4>
+                        <p class="text-white/50 text-sm">Çevrimiçi</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4 text-left mb-6">
+                    <div class="chat-bubble-received">
+                        Merhaba! Ben Telmessos Select'in dijital concierge'i.
+                        Size nasıl yardımcı olabilirim?
+                    </div>
+                    <div class="chat-bubble-sent">
+                        Balayımız için özel bir akşam yemeği ayarlamak istiyoruz.
+                    </div>
+                    <div class="chat-bubble-received">
+                        Harika bir tercih! Özel plaj restoranımızda, yıldızların altında
+                        romantik bir akşam yemeği ayarlayabilirim. Tarih tercihiniz var mı?
+                    </div>
+                </div>
+
+                <div class="flex gap-3">
+                    <input type="text" placeholder="Mesajınızı yazın..."
+                        class="flex-1 bg-white/10 rounded-full px-5 py-3 text-white placeholder-white/40 border border-white/10 focus:outline-none focus:border-gold/50">
+                    <button
+                        class="w-12 h-12 bg-gold rounded-full flex items-center justify-center hover:bg-gold-light transition-colors">
+                        <svg class="w-5 h-5 text-midnight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-12">
+                <p class="text-white/50 text-sm mb-4">Veya bizi arayın</p>
+                <a href="tel:+902526166666"
+                    class="font-display text-2xl text-gold hover:text-gold-light transition-colors">+90 252 616 66
+                    66</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-midnight-dark text-white pt-20 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div
+                            class="w-12 h-12 rounded-full bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center">
+                            <span class="text-white font-display text-xl font-bold">T</span>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-lg font-semibold">Telmessos Select</h3>
+                            <p class="text-xs text-white/40 tracking-widest uppercase">Luxury Resort & Spa</p>
+                        </div>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed">
+                        Akdeniz'in incisi Fethiye'de, hayalinizdeki tatili gerçeğe dönüştürün.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-display text-lg mb-6">Keşfet</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#suites" class="footer-link">Süitler</a></li>
+                        <li><a href="#experience" class="footer-link">Deneyimler</a></li>
+                        <li><a href="#dining" class="footer-link">Restoran</a></li>
+                        <li><a href="#amenities" class="footer-link">Olanaklar</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-display text-lg mb-6">İletişim</h4>
+                    <ul class="space-y-3 text-white/50 text-sm">
+                        <li>Çalış Plajı Mevkii</li>
+                        <li>48300 Fethiye / Muğla</li>
+                        <li class="pt-2">
+                            <a href="tel:+902526166666" class="text-gold hover:text-gold-light transition-colors">+90
+                                252 616 66 66</a>
+                        </li>
+                        <li>
+                            <a href="mailto:info@telmessosselect.com"
+                                class="text-gold hover:text-gold-light transition-colors">info@telmessosselect.com</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Social -->
+                <div>
+                    <h4 class="font-display text-lg mb-6">Takip Edin</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="social-link">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom -->
+            <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-white/40 text-sm">© 2026 Telmessos Select. Tüm hakları saklıdır.</p>
+                <div class="flex gap-6 text-white/40 text-sm">
+                    <a href="#" class="hover:text-white transition-colors">Gizlilik Politikası</a>
+                    <a href="#" class="hover:text-white transition-colors">Kullanım Koşulları</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="src/app.js"></script>
+</body>
+
+</html>
