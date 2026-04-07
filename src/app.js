@@ -204,14 +204,24 @@
     // ============================================
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
+            const href = this.getAttribute('href');
+            const targetId = href ? href.slice(1) : '';
+
+            // Ignore placeholder hashes (e.g. "#") to avoid invalid selectors.
+            if (!targetId) {
+                return;
             }
+
+            const target = document.getElementById(targetId);
+            if (!target) {
+                return;
+            }
+
+            e.preventDefault();
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
         });
     });
 
