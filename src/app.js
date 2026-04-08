@@ -204,9 +204,23 @@
     // ============================================
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
+            const targetSelector = this.getAttribute('href');
+
+            // Ignore placeholder hash links (e.g. href="#") to avoid selector errors.
+            if (!targetSelector || targetSelector === '#') {
+                return;
+            }
+
+            let target = null;
+            try {
+                target = document.querySelector(targetSelector);
+            } catch (_) {
+                // Ignore malformed selectors instead of crashing click handling.
+                return;
+            }
+
             if (target) {
+                e.preventDefault();
                 target.scrollIntoView({
                     behavior: 'smooth',
                     block: 'start'
